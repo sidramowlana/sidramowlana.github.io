@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidra Mowlana · Websites & apps</title>
-<meta name="description" content="Sidra Mowlana is a software engineer in Colombo who builds websites, online stores, booking systems and apps for small businesses.">
+<title>Sidra Mowlana · Websites & SaaS apps</title>
+<meta name="description" content="Sidra Mowlana is a software engineer in Sri Lanka who builds websites, online stores, booking systems and SaaS apps for businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -134,29 +134,17 @@ body.locked{overflow:hidden}
    WHY: frames that section like a picnic-blanket border, adding a playful, hand-made touch in your colours */
 .checks{--c:24px;height:calc(var(--c) * 2);background:repeating-conic-gradient(#4a2e27 0 25%,#a5bcd6 0 50%) 0 0/calc(var(--c) * 2) calc(var(--c) * 2)}
 
-/* work list */
+/* WHAT: the list of projects in the Work section, one plain (non-clickable) row per project with its name, what it is, the type and a "Coming soon" label
+   WHY: shows the kinds of work you do as a clean, easy-to-scan list while the demos are still being finished */
 .rows{border-top:1.5px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,120px) 32px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none;position:relative}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,120px) 110px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule);position:relative;color:inherit;cursor:default}
 .row h3{font:600 clamp(20px,2vw,26px)/1.2 var(--sans);letter-spacing:-.015em;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s}
 .row .what{color:var(--mute);font-size:16px}
 .row .st{font-size:13px;color:var(--mute);text-align:right}
-.row .arr{font-size:20px;text-align:right;transition:transform .3s;color:var(--mute)}
+.row .arr{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:right;color:var(--mute)}
 .row:hover h3{transform:translateX(10px);color:var(--brand)}
-.row:hover .arr{transform:translate(3px,-3px);color:var(--brand)}
-.row{color:inherit;cursor:pointer}
 .row .sw{width:12px;height:12px;border-radius:50%;display:none}
-.peek{position:fixed;left:0;top:0;width:320px;aspect-ratio:16/10;pointer-events:none;z-index:30;border-radius:10px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 24px 50px -18px #0000004d}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.mock{position:absolute;inset:0;padding:16px 16px 0;display:flex;align-items:flex-end}
-.mock .win{width:100%;height:100%;background:#fff;border-radius:8px 8px 0 0;display:flex;flex-direction:column;overflow:hidden}
-.mock .tb{height:18px;background:#ececec;flex:none}
-.mock .pg{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;font-family:var(--sans)}
-.mock .nm{font-size:12px;font-weight:700}
-.mock .hd{flex:1;border-radius:6px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:#fff}
-.mock .hd b{font-size:16px;line-height:1.15;max-width:75%}
-.mock .hd i{font-style:normal;font-size:10px;font-weight:600;align-self:flex-start;padding:4px 9px;border-radius:4px}
 .note{margin-top:18px;font-size:15px;color:var(--mute);max-width:60ch}
-.price-intro{color:var(--mute);max-width:60ch;margin:-8px 0 28px}
 .care a{color:var(--brand);text-decoration:underline}
 .contact .sign{font-family:"Caveat",cursive;font-size:34px;color:#4a2e27;margin-top:18px;line-height:1}
 
@@ -171,6 +159,11 @@ body.locked{overflow:hidden}
 .facts div:last-child{border-bottom:0}
 .facts dt{color:var(--mute)}
 .facts dd{margin:0;font-weight:500}
+
+/* WHAT: underlines the Email and inquiry form links in the About facts box
+   WHY: makes it clear they're clickable, since they're the quickest ways to reach you */
+.facts dd a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.facts dd a:hover{text-decoration-thickness:2px}
 
 /* process timeline */
 .tl{position:relative;list-style:none;margin:0;padding:0 0 0 52px;max-width:760px;display:grid;gap:34px}
@@ -206,7 +199,7 @@ body.locked{overflow:hidden}
 #pricing ~ section,#pricing ~ div{position:relative;z-index:1}
 #fit,#faq{background:var(--paper)}
 
-/* WHAT: fades and gently shrinks the pricing board only while the availability section slides up over it and reverses when scrolling back up
+/* WHAT: fades and gently shrinks the pricing board only while the availability section slides up over it, and reverses when scrolling back up
    WHY: keeps pricing fully solid while visitors are reading it, then makes it look like it's sinking behind the next section */
 @keyframes boardOut{to{opacity:.3;transform:scale(.95)}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()) and (timeline-scope:--a){
@@ -224,7 +217,6 @@ body.locked{overflow:hidden}
 .plan .tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--warm);color:#4a2e27;white-space:nowrap}
 .plan.pop .tag{background:#4a2e27;color:#f5efc6}
 .plan .amt{font:700 clamp(34px,3.2vw,42px)/1 var(--sans);letter-spacing:-.03em}
-.plan .split{font-size:14px;color:var(--mute);margin-top:-8px}
 .plan .desc{color:var(--mute);font-size:15.5px;min-height:3.2em}
 .plan ul{margin:0;padding:16px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:9px;font-size:15px}
 .plan li{padding-left:24px;position:relative}
@@ -232,7 +224,7 @@ body.locked{overflow:hidden}
 .plan .time{font-size:14px;color:var(--mute)}
 .plan .btn{margin-top:auto;justify-content:center}
 .plan.pop{background:#a5bcd6;color:#4a2e27;border-color:#a5bcd6}
-.plan.pop .desc,.plan.pop .time,.plan.pop .split{color:#4a2e27e0}
+.plan.pop .desc,.plan.pop .time{color:#4a2e27e0}
 .plan.pop ul{border-color:#4a2e2740}
 .plan.pop li::before{border-color:#4a2e27}
 .plan.pop .btn{background:#4a2e27;color:#f5efc6;border-color:#4a2e27}
@@ -377,7 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .cta{flex-direction:column}
   .cta .btn{width:100%;justify-content:center}
   .label span:last-child:not(:first-child){display:none}
-  .row{grid-template-columns:12px minmax(0,1fr) 24px;gap:14px;padding:18px 0}
+  .row{grid-template-columns:12px minmax(0,1fr) auto;gap:14px;padding:18px 0}
   .row .sw{display:block;align-self:start;margin-top:8px}
   .row h3{font-size:20px}
   .row .what{grid-column:2;grid-row:2;font-size:15px}
@@ -398,7 +390,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .faq summary{font-size:16px}
   .links a{font-size:16px}
   footer .wrap{flex-direction:column;gap:6px}
-  .peek{display:none}
 }
 </style>
 </head>
@@ -409,7 +400,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <header id="siteHeader">
   <div class="wrap bar">
     <a class="me-name" href="#top">Sidra Mowlana</a>
-    <span class="now">Web &amp; app developer, Colombo</span>
+    <span class="now">Websites &amp; SaaS apps, Sri Lanka</span>
     <nav aria-label="Main">
       <a href="#work">work</a>
       <a href="#about">about</a>
@@ -435,8 +426,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="top">
       <div class="txt">
         <span class="kicker">Hi, I'm Sidra 👋</span>
-        <h1>I build websites and apps for <s class="strike">small</s> businesses.</h1>
-        <p class="lead">You get a site designed around your business and you see it before I build anything. You'll know the price up front, you'll talk to me directly the whole way and once it's live you'll own it and be able to update it yourself. If you need help later, I'm still here.</p>
+        <h1>I build websites and SaaS apps for <s class="strike">small</s> businesses.</h1>
+        <p class="lead">You get a site designed around your business, and you see it before I build anything. You'll know the price up front, you'll talk to me directly the whole way, and once it's live you'll own it and be able to update it yourself. If you need help later, I'm still here.</p>
         <div class="cta">
           <a class="btn solid" href="#contact">Tell me about your project →</a>
           <a class="btn" href="#work">See my work ↓</a>
@@ -445,13 +436,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="photo-wrap">
         <span class="sticker" aria-hidden="true"><span>Starter sites live in<b>3–4 wks</b></span></span>
         <figure class="photo">
-          <img src="sidra.jpg" alt="Sidra Mowlana sitting at a café table in Colombo" onerror="this.remove()">
+          <img src="sidra.jpg" alt="Sidra Mowlana sitting at a café table in Sri Lanka" onerror="this.remove()">
           <span aria-hidden="true">SM</span>
         </figure>
         <ul class="note-card" aria-label="A few things about me">
           <li>☕ Software engineer by day</li>
-          <li>✈️ Always planning the next trip</li>
-          <li>💻 (Oh, and I turn your ideas into real, live sites)</li>
+          <li>✈️ Always planning the next vacation</li>
+          <li>🚀 (Oh, and I turn your ideas into real, live sites)</li>
         </ul>
       </div>
     </div>
@@ -470,9 +461,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="label"><span>Work</span></div>
     <div class="rows" id="rows">
-<a class="row" data-i="0" href="https://sidramowlana.github.io/agency-demo/" target="_blank" rel="noopener"><span class="sw" style="background:#6c3cf0"></span><h3>Agency website</h3><span class="what">Portfolio and enquiries for a creative studio</span><span class="st">Website</span><span class="arr">↗</span></a>
-<a class="row" data-i="1" href="https://sidramowlana.github.io/store-demo/" target="_blank" rel="noopener"><span class="sw" style="background:#1b1b1b"></span><h3>E-commerce store</h3><span class="what">Products, cart and online payments</span><span class="st">Online store</span><span class="arr">↗</span></a>
-<a class="row" data-i="2" href="https://sidramowlana.github.io/booking-demo/" target="_blank" rel="noopener"><span class="sw" style="background:#e94e77"></span><h3>Booking system</h3><span class="what">Appointments and reminders for a clinic</span><span class="st">Web app</span><span class="arr">↗</span></a>
+<div class="row"><span class="sw" style="background:#6c3cf0"></span><h3>Agency website</h3><span class="what">Portfolio and enquiries for a creative studio</span><span class="st">Website</span><span class="arr">Coming soon</span></div>
+<div class="row"><span class="sw" style="background:#1b1b1b"></span><h3>E-commerce store</h3><span class="what">Products, cart and online payments</span><span class="st">Online store</span><span class="arr">Coming soon</span></div>
+<div class="row"><span class="sw" style="background:#e94e77"></span><h3>Booking system</h3><span class="what">Appointments and reminders for a clinic</span><span class="st">SaaS app</span><span class="arr">Coming soon</span></div>
 </div>
     <p class="note">Client names are kept private. Ask me and I'll walk you through examples on a call.</p>
   </div>
@@ -483,11 +474,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="story up">
       <div class="label"><span>About</span></div>
       <p class="big">I started doing this because I kept finding great little businesses that were hard to find online.</p>
-      <p>There's a bubble tea place near me with a queue out the door and nothing but an Instagram page. A clinic down the road still takes every booking over the phone. At work I build large systems for companies and it felt like a waste not to use that for the places I actually go to.</p>
-      <p>It's just me. You talk to me and I write the code. If you don't need something, I'll tell you and you'll know the price before we start.</p>
+      <p>There's a bubble tea place near me with a queue out the door and nothing but an Instagram page. A clinic down the road still takes every booking over the phone. At work I build large systems for companies, and it felt like a waste not to use that for the places I actually go to.</p>
+      <p>It's just me. You talk to me and I write the code. If you don't need something, I'll tell you, and you'll know the price before we start.</p>
     </div>
     <dl class="facts" id="facts">
-<div><dt>Based in</dt><dd>Colombo, Sri Lanka</dd></div><div><dt>Experience</dt><dd>5+ years in software</dd></div><div><dt>Works with</dt><dd>Clients locally and worldwide</dd></div><div><dt>Day job</dt><dd>Software engineer</dd></div><div><dt>Best way to reach me</dt><dd>Email or the project form</dd></div><div><dt>Outside work</dt><dd>Travelling and planning the next trip</dd></div>
+<div><dt>Based in</dt><dd>Sri Lanka</dd></div><div><dt>Experience</dt><dd>5+ years in software</dd></div><div><dt>Works with</dt><dd>Clients locally and worldwide</dd></div><div><dt>Day job</dt><dd>Software engineer</dd></div><div><dt>Best way to reach me</dt><dd><a href="mailto:sidra.sm18@gmail.com">Email</a> or the <a href="https://tally.so/r/J1zMJ4" target="_blank" rel="noopener">inquiry form</a></dd></div><div><dt>Outside work</dt><dd>Travelling, and planning the next vacation</dd></div>
 </dl>
   </div>
 </section>
@@ -497,10 +488,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="intro-col">
       <div class="label"><span>How it works</span></div>
       <h2>Here's how your project comes to life.</h2>
-      <p>Every project follows the same five stages, whether it's a five-page site or a full app. Only the timeline changes with the size of the build.</p>
+      <p>Every project follows the same five stages, whether it's a five-page site or a full SaaS app. Only the timeline changes with the size of the build.</p>
     </div>
     <ol class="tl" id="steps">
-<span class="tl-fill" aria-hidden="true"></span><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 01 · Discovery</small><h3>We start with a conversation ☕</h3><p>We talk about your business, your customers and what success looks like for you. I'll also ask about your budget and timeline, so the plan fits both from day one.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 02 · Vision &amp; design</small><h3>We shape your vision together</h3><p>We map out the pages, the features and the results you want the site to bring, like more bookings, enquiries or sales. I then turn that into a visual design you can review and refine before any code is written.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 03 · Development</small><h3>I build it, with you in the loop</h3><p>I build your site or app from the approved design and share progress links along the way, so you can click through and give feedback as it takes shape.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 04 · Launch</small><h3>We go live 🎉</h3><p>Once you're happy, I test everything across devices, connect your domain and launch. You'll also get a walkthrough on updating your own text, photos and prices.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 05 · Support</small><h3>Ongoing support as you grow</h3><p>Every project includes a support period after launch. After that, a monthly care plan keeps your site secure, backed up and up to date as your business grows.</p></div></li>
+<span class="tl-fill" aria-hidden="true"></span><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 01 · Discovery</small><h3>We start with a conversation ☕</h3><p>We talk about your business, your customers and what success looks like for you. I'll also ask about your budget and timeline, so the plan fits both from day one.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 02 · Vision &amp; design</small><h3>We shape your vision together</h3><p>We map out the pages, the features and the results you want the site to bring, like more bookings, enquiries or sales. I then turn that into a visual design you can review and refine before any code is written.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 03 · Development</small><h3>I build it, with you in the loop</h3><p>I build your site or SaaS app from the approved design and share progress links along the way, so you can click through and give feedback as it takes shape.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 04 · Launch</small><h3>We go live 🎉</h3><p>Once you're happy, I test everything across devices, connect your domain and launch. You'll also get a walkthrough on updating your own text, photos and prices.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 05 · Support</small><h3>Ongoing support as you grow</h3><p>Every project includes a support period after launch. After that, a monthly care plan keeps your site secure, backed up and up to date as your business grows.</p></div></li>
 </ol>
   </div>
 </section>
@@ -509,9 +500,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="price-board">
       <div class="label"><span>Pricing</span></div>
-      <p class="price-intro">These are starting prices. Once I know what you need, I'll send you an exact quote and that's what you pay.</p>
       <div class="plans" id="plans">
-<div class="plan"><div class="top-row"><h3>Starter</h3><span class="tag">Quickest</span></div><div class="amt">$2,794</div><p class="desc">A simple site so people can find you, see what you do and get in touch.</p><ul><li>Up to 5 pages</li><li>Mobile-friendly custom design</li><li>Contact form, WhatsApp &amp; Google Maps</li><li>Basic SEO setup</li><li>Domain &amp; hosting setup</li><li>3 revision rounds</li><li>30 days of support</li></ul><span class="time">Ready in 3–4 weeks</span><a class="btn" href="#contact">Start with Starter →</a></div><div class="plan pop"><div class="top-row"><h3>Business</h3><span class="tag">Most popular</span></div><div class="amt">$5,199</div><p class="desc">For when you want people to book, order or buy on the site and update it yourself.</p><ul><li>Everything in Starter</li><li>Up to 10 pages</li><li>Online booking, a store (up to 30 products) or a blog</li><li>Admin panel to edit content &amp; prices</li><li>Payment integration if needed</li><li>Full SEO, speed &amp; analytics</li><li>4 revision rounds</li><li>60 days of support + training video</li></ul><span class="time">Ready in 6–8 weeks</span><a class="btn" href="#contact">Book Business →</a></div><div class="plan"><div class="top-row"><h3>Premium</h3></div><div class="amt">$11,372</div><p class="desc">A web app, a mobile app or a proper online store, built from scratch.</p><ul><li>Planning session &amp; feature roadmap</li><li>Custom design, approved before build</li><li>Web app, iOS &amp; Android app or full store</li><li>User accounts, logins &amp; dashboards</li><li>Payment &amp; third-party integrations</li><li>Secure database &amp; cloud hosting</li><li>Full testing before launch</li><li>90 days of support</li></ul><span class="time">12–20 weeks, in milestones</span><a class="btn" href="#contact">Plan a Premium build →</a></div>
+<div class="plan"><div class="top-row"><h3>Starter</h3><span class="tag">Quickest</span></div><div class="amt">$2,794</div><p class="desc">A simple site so people can find you, see what you do and get in touch.</p><ul><li>Up to 5 pages</li><li>Mobile-friendly custom design</li><li>Contact form, WhatsApp &amp; Google Maps</li><li>Basic SEO setup</li><li>Domain &amp; hosting setup</li><li>3 revision rounds</li><li>30 days of support</li></ul><span class="time">Ready in 3–4 weeks</span><a class="btn" href="#contact">Start with Starter →</a></div><div class="plan pop"><div class="top-row"><h3>Business</h3><span class="tag">Most popular</span></div><div class="amt">$5,199</div><p class="desc">For when you want people to book, order or buy on the site, and update it yourself.</p><ul><li>Everything in Starter</li><li>Up to 10 pages</li><li>Online booking, a store (up to 30 products) or a blog</li><li>Admin panel to edit content &amp; prices</li><li>Payment integration if needed</li><li>Full SEO, speed &amp; analytics</li><li>4 revision rounds</li><li>60 days of support + training video</li></ul><span class="time">Ready in 6–8 weeks</span><a class="btn" href="#contact">Book Business →</a></div><div class="plan"><div class="top-row"><h3>Premium</h3><span class="tag">SaaS build</span></div><div class="amt">$11,372</div><p class="desc">Your own SaaS app, built from scratch and ready for paying users.</p><ul><li>Planning session &amp; feature roadmap</li><li>Custom design, approved before build</li><li>Full SaaS web app (mobile apps on request)</li><li>User accounts, logins &amp; dashboards</li><li>Subscription billing &amp; payments</li><li>Third-party integrations</li><li>Secure database &amp; cloud hosting</li><li>Full testing before launch</li><li>90 days of support</li></ul><span class="time">12–20 weeks, in milestones</span><a class="btn" href="#contact">Plan your SaaS build →</a></div>
       </div>
       <p class="care">Bigger than this, like several apps and a staff dashboard? <a href="#contact">Get in touch</a> and we'll work it out. After launch I can look after the site for $397 a month.</p>
     </div>
@@ -540,7 +530,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="fit-card yes">
         <h3>This is for you if…</h3>
         <ul>
-          <li>You run a business people love but they struggle to find you online</li>
+          <li>You run a business people love, but they struggle to find you online</li>
           <li>You want to take bookings, orders or payments without the back-and-forth</li>
           <li>You'd rather talk to the person actually building your site</li>
           <li>You want to update your own text and photos after launch</li>
@@ -565,7 +555,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="label"><span>Questions</span></div>
     <div class="faq" id="faqs">
-<details><summary>How long does a project take?</summary><p>A Starter site takes 3–4 weeks. Business sites take 6–8 weeks and web or mobile apps take 12–20 weeks depending on features. You'll get a clear timeline before we start.</p></details><details><summary>Do you work with clients outside Sri Lanka?</summary><p>Yes. I work remotely with clients anywhere and keep you updated over email, WhatsApp or video calls in your time zone.</p></details><details><summary>How does payment work?</summary><p>50% to start and 50% at launch. Premium projects are paid in four milestones as each stage is delivered.</p></details><details><summary>I don't have a design or logo yet.</summary><p>That's fine. I'll design the look and flow with you before building and can suggest colours and fonts that suit your business.</p></details><details><summary>Will I own my website?</summary><p>Yes. Once it's paid in full, the code, design and accounts are yours.</p></details><details><summary>What happens after launch?</summary><p>Every project includes a support period. After that, care plans cover updates, backups, fixes and small changes.</p></details>
+<details><summary>How long does a project take?</summary><p>A Starter site takes 3–4 weeks. Business sites take 6–8 weeks, and SaaS apps take 12–20 weeks depending on features. You'll get a clear timeline before we start.</p></details><details><summary>Do you work with clients outside Sri Lanka?</summary><p>Yes. I work remotely with clients anywhere and keep you updated over email, WhatsApp or video calls in your time zone.</p></details><details><summary>How does payment work?</summary><p>50% to start and 50% at launch. Premium projects are paid in four milestones as each stage is delivered.</p></details><details><summary>I don't have a design or logo yet.</summary><p>That's fine. I'll design the look and flow with you before building, and can suggest colours and fonts that suit your business.</p></details><details><summary>Will I own my website?</summary><p>Yes. Once it's paid in full, the code, design and accounts are yours.</p></details><details><summary>What happens after launch?</summary><p>Every project includes a support period. After that, care plans cover updates, backups, fixes and small changes.</p></details>
 </div>
   </div>
 </section>
@@ -581,7 +571,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <p>Let's make sure they find you. Fill in the form and tell me a bit about your project. It doesn't have to be fully figured out. I read every one myself and usually reply within a day or two.</p>
         <p class="sign">Sidra</p>
         <div class="cta">
-          <a class="btn solid" id="formLink" href="https://tally.so/r/J1zMJ4" target="_blank" rel="noopener">Start your project ↗</a>
+          <a class="btn solid" id="formLink" href="https://tally.so/r/J1zMJ4" target="_blank" rel="noopener">Open inquiry form ↗</a>
         </div>
       </div>
       <div class="links">
@@ -597,12 +587,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Sidra Mowlana</span>
-    <span>Made by me, in Colombo.</span>
+    <span>Made by me, in Sri Lanka.</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
-
-<div class="peek" id="peek" aria-hidden="true"></div>
 
 <script>
 {
@@ -620,27 +608,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     ]
   };
 
-  /* Project colours for the hover preview (the project text itself is in the HTML above) */
-  const projects = [
-    {n:"Agency website", h:"Brands people can't scroll past", cta:"Start a project", bg:"#6c3cf0", btn:"#c9f25a", ink:"#1b1b1b"},
-    {n:"E-commerce store", h:"New season, new favourites", cta:"Shop now", bg:"#1b1b1b", btn:"#f2e8dc", ink:"#1b1b1b"},
-    {n:"Booking system", h:"Book your appointment in minutes", cta:"Book now", bg:"#0f7c78", btn:"#ffffff", ink:"#0f7c78"},
-   ];
-
   const $ = id => document.getElementById(id);
-
-  // WHAT: draws a small website preview in a project's own colours
-  // WHY: gives each project a picture until you add real screenshots
-  const mock = p => `<div class="mock" style="background:${p.bg}"><div class="win"><div class="tb"></div><div class="pg"><div class="nm" style="color:${p.ink}">${p.n}</div><div class="hd" style="background:${p.bg}"><b>${p.h}</b><i style="background:${p.btn};color:${p.ink}">${p.cta}</i></div></div></div></div>`;
-
-  // WHAT: shows a preview of the project that follows the cursor while hovering a row
-  // WHY: adds a personal, hand-made feel and lets visitors see each site without leaving the list
-  const peek = $("peek");
-  document.querySelectorAll(".row").forEach(r => {
-    r.addEventListener("mouseenter", () => { peek.innerHTML = mock(projects[r.dataset.i]); peek.classList.add("on"); });
-    r.addEventListener("mouseleave", () => peek.classList.remove("on"));
-    r.addEventListener("mousemove", e => { peek.style.left = (e.clientX + 200) + "px"; peek.style.top = e.clientY + "px"; });
-  });
 
   // WHAT: wraps each word of the hero headline, the About quote and the availability and contact headings in its own span
   // WHY: lets the words rise in one after another, or darken word by word as you scroll, for a hand-crafted feel
@@ -672,7 +640,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   $("formLink").href = CONFIG.googleForm;
   $("year").textContent = new Date().getFullYear();
 
-  // WHAT: builds the "Spots left: (1) January (2) February..." list in the tracker bar from CONFIG.spots and updates the "spots left" count in the top banner
+  // WHAT: builds the "Spots left: (1) January (2) February..." list in the tracker bar from CONFIG.spots, and updates the "spots left" count in the top banner
   // WHY: you only edit one small list each month and both the tracker and the banner stay correct
   const renderSpots = () => {
     $("spots").innerHTML = `<li class="lead-in">Spots left:</li>` + CONFIG.spots.map(s =>
@@ -683,7 +651,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   };
   renderSpots();
 
-  // WHAT: opens and closes the full-screen menu on phones, placing it just under the header and closes it when a link is tapped or Escape is pressed
+  // WHAT: opens and closes the full-screen menu on phones, placing it just under the header, and closes it when a link is tapped or Escape is pressed
   // WHY: on small screens the top links are hidden, so this gives visitors an easy way to jump to any section
   const menu = $("menu"), menuBtn = $("menuBtn"), header = $("siteHeader");
   const setMenu = open => {
@@ -706,7 +674,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     });
   });
 
-  // WHAT: works out where the pricing section should pin, so it only sticks once its bottom edge reaches the bottom of the screen and re-checks whenever its size changes
+  // WHAT: works out where the pricing section should pin, so it only sticks once its bottom edge reaches the bottom of the screen, and re-checks whenever its size changes
   // WHY: pricing is taller than most screens, so pinning it at the top would hide the bottom of the cards. This lets visitors see all of it before the next sections slide over
   const pricing = $("pricing");
   const setStick = () => { pricing.style.top = Math.min(0, innerHeight - pricing.offsetHeight) + "px"; };
