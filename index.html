@@ -9,17 +9,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --paper:light-dark(#f7f8f7,#0e1210);
-  --panel:light-dark(#eef1ef,#161b19);
-  --ink:light-dark(#121715,#e8ece9);
-  --mute:light-dark(#56615c,#9aa69f);
-  --rule:light-dark(#dfe4e1,#252d29);
-  --brand:light-dark(#0f6b4f,#4cc79a);
-  --brand-2:light-dark(#0b5540,#6fd6b0);
-  --warm:light-dark(#b7791f,#e0a32e);
+/* Palette: three colours only. Yellow #F5EFC6, Blue #A5BCD6, Soil #4A2E27 (lighter/darker shades are mixes of these) */
+:root{color-scheme:light;
+  --paper:#f5efc6;                                   /* yellow: page background */
+  --panel:#a5bcd6;                                   /* blue: About facts box and the "bigger projects" box */
+  --ink:#4a2e27;                                     /* brown: main text */
+  --mute:color-mix(in srgb,#4a2e27 82%,#f5efc6);     /* softer brown for secondary text */
+  --rule:color-mix(in srgb,#4a2e27 18%,#f5efc6);     /* thin divider lines */
+  --brand:#4a2e27;                                   /* buttons and links */
+  --brand-2:#a5bcd6;                                 /* blue hover state on buttons */
+  --warm:#a5bcd6;                                    /* blue dots, timeline, label dashes */
+  --on-brand:#f5efc6;
+  --on-brand-2:#4a2e27;
   --sans:"Hanken Grotesk",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
@@ -31,18 +33,25 @@ section{padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--rule)}
 .label>span:first-child{display:flex;align-items:center;gap:10px;color:var(--brand)}
 .label>span:first-child::before{content:"";width:18px;height:2px;background:var(--warm)}
 h2{font:600 clamp(28px,3.4vw,42px)/1.12 var(--sans);letter-spacing:-.02em;max-width:22ch}
+.sub{color:var(--mute);margin-top:14px;max-width:52ch}
+
+/* WHAT: thin brown strip above the header announcing open spots
+   WHY: tells visitors straight away that you're booking now and spots are limited */
+.announce{display:block;background:#4a2e27;color:#f5efc6;font-size:14px;font-weight:500;text-align:center;padding:9px 18px;text-decoration:none}
+.announce span{text-decoration:underline;text-underline-offset:3px}
+.announce:hover span{text-decoration-thickness:2px}
 
 /* top bar */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:64px;font-size:15px}
 .bar .me-name{font-weight:700;text-decoration:none;letter-spacing:-.01em}
 .bar .now{color:var(--mute);display:flex;align-items:center;gap:8px;font-size:14px}
-.dot{width:8px;height:8px;border-radius:50%;background:#2a9d68;box-shadow:0 0 0 3px #2a9d6833;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--warm);flex:none}
 .bar nav{justify-self:end;display:flex;align-items:center;gap:2px}
-.bar nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
-.bar nav a:hover{color:var(--brand)}
-.bar nav a.talk{background:var(--brand);color:light-dark(#fff,#0e1210);margin-left:6px}
-.bar nav a.talk:hover{background:var(--brand-2);color:light-dark(#fff,#0e1210)}
+.bar nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap}
+.bar nav a:hover{color:var(--brand);background:color-mix(in srgb,#a5bcd6 40%,transparent)}
+.bar nav a.talk{background:var(--brand);color:var(--on-brand);margin-left:6px}
+.bar nav a.talk:hover{background:var(--brand-2);color:var(--on-brand-2)}
 
 /* mobile menu */
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;position:relative;margin-left:8px}
@@ -58,26 +67,36 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper
 body.locked{overflow:hidden}
 
 /* hero */
-.hero{border-top:0;padding-top:clamp(44px,6vw,88px)}
+/* WHAT: grid-paper background behind the hero (thin blue lines on yellow)
+   WHY: gives the opening a hand-made, notebook feel that matches the playful style of the rest of the page */
+.hero{border-top:0;padding-top:clamp(44px,6vw,88px);padding-bottom:0;background-color:var(--paper);
+  background-image:linear-gradient(#a5bcd6a6 1px,transparent 1px),linear-gradient(90deg,#a5bcd6a6 1px,transparent 1px);
+  background-size:56px 56px;background-position:center top}
 .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:22px}
 .hero h1{font:700 clamp(38px,5vw,64px)/1.06 var(--sans);letter-spacing:-.03em}
 .hero h1 .hl{color:var(--brand)}
 .hero .lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);margin-top:22px;max-width:46ch}
-.photo{margin:0;aspect-ratio:4/5;border-radius:14px;background:var(--brand);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font:600 54px var(--sans)}
+.photo{margin:0;aspect-ratio:4/5;border-radius:14px;background:#a5bcd6;position:relative;overflow:hidden;display:grid;place-items:center;color:#4a2e27;font:600 54px var(--sans)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;gap:10px;font:500 13px var(--sans);color:#fff;background:#121715b3;backdrop-filter:blur(6px);padding:10px 12px;border-radius:10px}
 .photo-wrap{position:relative}
 .photo-wrap::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid var(--warm);border-radius:14px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px var(--sans);text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
-.btn.solid{background:var(--brand);border-color:var(--brand);color:light-dark(#fff,#0e1210)}
-.btn.solid:hover{background:var(--brand-2);border-color:var(--brand-2)}
-.btn:not(.solid):hover{border-color:var(--brand);color:var(--brand)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
-.trust{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;padding-top:22px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
-.trust b{display:block;font-size:17px;color:var(--ink);font-weight:600}
 
+/* WHAT: round brown sticker pinned to the corner of your photo
+   WHY: a hand-made, playful detail that shows your quickest turnaround at a glance */
+.sticker{position:absolute;top:-22px;left:-26px;z-index:2;width:118px;height:118px;border-radius:50%;background:#4a2e27;color:#f5efc6;display:grid;place-items:center;text-align:center;font:600 14px/1.15 var(--sans);padding:16px;transform:rotate(-10deg);box-shadow:0 0 0 6px var(--paper)}
+.sticker b{display:block;font-size:22px;letter-spacing:-.02em;color:#a5bcd6}
+
+/* WHAT: tilted yellow note card overlapping the bottom of your photo, with three fun facts about you
+   WHY: adds personality next to your photo, like a note pinned to a moodboard */
+.note-card{position:absolute;left:-34px;bottom:-40px;z-index:2;width:min(270px,82%);background:var(--paper);border:1.5px solid #4a2e27;padding:18px 20px;transform:rotate(3deg);box-shadow:8px 10px 0 #a5bcd6;list-style:none;margin:0;display:grid;gap:8px;font:500 14px/1.3 var(--sans);letter-spacing:.03em;text-transform:uppercase}
+
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:600 14.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
+.btn.solid{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.solid:hover{background:var(--brand-2);border-color:var(--brand-2);color:var(--on-brand-2)}
+.btn:not(.solid):hover{border-color:var(--brand);color:var(--brand);background:#a5bcd6}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 
 /* WHAT: crosses out "small" in the headline with a line that draws across after the words appear
    WHY: a playful touch showing you work with businesses of any size, not only small ones */
@@ -85,6 +104,35 @@ body.locked{overflow:hidden}
 .hero h1 .strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.09em;background:var(--brand);border-radius:2px;transform-origin:left;transform:rotate(-3deg)}
 @media(prefers-reduced-motion:no-preference){.hero h1 .strike::after{animation:strikeIn .6s 1s cubic-bezier(.2,.7,.2,1) both}}
 @keyframes strikeIn{from{transform:rotate(-3deg) scaleX(0)}to{transform:rotate(-3deg) scaleX(1)}}
+
+/* WHAT: brown label tab at the bottom of the hero, sitting on top of the scroller
+   WHY: introduces the scroller below it, like a title on a folder tab */
+.tab-wrap{display:flex;justify-content:center;margin-top:clamp(72px,9vw,120px);padding:0 18px}
+.tab{background:#4a2e27;color:#f5efc6;font:600 clamp(17px,2vw,26px)/1.2 var(--sans);letter-spacing:-.01em;padding:clamp(12px,1.4vw,18px) clamp(24px,4vw,64px);text-align:center}
+
+/* WHAT: blue scrolling row under the hero listing the kinds of businesses you build for
+   WHY: a lively, magazine-style strip that shows the range of your work at a glance */
+.marquee{border-top:0}
+.mrow{overflow:hidden;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer;background:#a5bcd6}
+.mtrack{display:flex;align-items:center;width:max-content;animation:tick 45s linear infinite}
+.mrow:hover .mtrack{animation-play-state:paused}
+.mtrack span{white-space:nowrap;padding:0 clamp(22px,2.8vw,44px);font:700 clamp(24px,2.8vw,38px)/1 var(--sans);letter-spacing:-.03em;color:#4a2e27}
+.mtrack .f1{font-size:clamp(18px,2vw,26px);letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.mtrack .f2{font-family:"Caveat",cursive;font-weight:600;font-size:clamp(30px,3.4vw,46px);letter-spacing:0}
+.mtrack .f3{font-weight:400;font-style:italic;letter-spacing:-.01em}
+.mtrack .f4{font-weight:700;letter-spacing:-.05em;text-transform:uppercase}
+.mtrack .lead-in{font:500 clamp(14px,1.3vw,17px)/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap;width:auto;row-gap:14px;padding:0 18px}.mtrack [aria-hidden]{display:none}}
+.stripes+section,.marquee+section,.checks+section{border-top:0}
+
+/* WHAT: brown and blue stripe strip above the contact section
+   WHY: breaks the page into clear chapters in a playful, hand-made way using only your three colours */
+.stripes{height:22px;background:repeating-linear-gradient(90deg,#4a2e27 0 12px,#a5bcd6 12px 24px)}
+
+/* WHAT: two-row brown and blue checkerboard strip, used at the top and bottom of the "Is this you?" section
+   WHY: frames that section like a picnic-blanket border, adding a playful, hand-made touch in your colours */
+.checks{--c:24px;height:calc(var(--c) * 2);background:repeating-conic-gradient(#4a2e27 0 25%,#a5bcd6 0 50%) 0 0/calc(var(--c) * 2) calc(var(--c) * 2)}
 
 /* work list */
 .rows{border-top:1.5px solid var(--ink)}
@@ -94,10 +142,10 @@ body.locked{overflow:hidden}
 .row .st{font-size:13px;color:var(--mute);text-align:right}
 .row .arr{font-size:20px;text-align:right;transition:transform .3s;color:var(--mute)}
 .row:hover h3{transform:translateX(10px);color:var(--brand)}
-.row:hover .arr{transform:translate(3px,-3px);color:var(--warm)}
+.row:hover .arr{transform:translate(3px,-3px);color:var(--brand)}
 .row{color:inherit;cursor:pointer}
 .row .sw{width:12px;height:12px;border-radius:50%;display:none}
-.peek{position:fixed;left:0;top:0;width:320px;aspect-ratio:16/10;pointer-events:none;z-index:30;border-radius:10px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 24px 50px -18px #0006}
+.peek{position:fixed;left:0;top:0;width:320px;aspect-ratio:16/10;pointer-events:none;z-index:30;border-radius:10px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 24px 50px -18px #0000004d}
 .peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .mock{position:absolute;inset:0;padding:16px 16px 0;display:flex;align-items:flex-end}
 .mock .win{width:100%;height:100%;background:#fff;border-radius:8px 8px 0 0;display:flex;flex-direction:column;overflow:hidden}
@@ -110,18 +158,7 @@ body.locked{overflow:hidden}
 .note{margin-top:18px;font-size:15px;color:var(--mute);max-width:60ch}
 .price-intro{color:var(--mute);max-width:60ch;margin:-8px 0 28px}
 .care a{color:var(--brand);text-decoration:underline}
-.contact .sign{font-family:"Caveat",cursive;font-size:34px;color:#4cc79a;margin-top:18px;line-height:1}
-.hero figcaption{justify-content:flex-start}
-
-/* ticker */
-.make{overflow:hidden;background:var(--panel);border-block:1px solid var(--rule);padding:22px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.make-track{display:flex;width:max-content;animation:tick 40s linear infinite}
-.make:hover .make-track{animation-play-state:paused}
-.make-track span{font:600 clamp(22px,2.6vw,34px)/1 var(--sans);letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center}
-.make-track span.it{font-weight:400;color:var(--mute)}
-.make-track span::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--warm);margin:0 28px;flex:none;transform:rotate(45deg)}
-@keyframes tick{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.make-track{animation:none;flex-wrap:wrap;width:auto;row-gap:12px;padding:0 18px}.make{-webkit-mask:none;mask:none}}
+.contact .sign{font-family:"Caveat",cursive;font-size:34px;color:#4a2e27;margin-top:18px;line-height:1}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
@@ -130,7 +167,7 @@ body.locked{overflow:hidden}
 .story p.big{font:600 clamp(24px,2.6vw,32px)/1.25 var(--sans);letter-spacing:-.02em;color:var(--ink)}
 .story p.big .hl{color:var(--brand)}
 .facts{margin:0;display:grid;align-self:start;align-content:start;background:var(--panel);border-radius:14px;padding:8px 24px}
-.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #4a2e2733;font-size:15.5px}
 .facts div:last-child{border-bottom:0}
 .facts dt{color:var(--mute)}
 .facts dd{margin:0;font-weight:500}
@@ -138,17 +175,17 @@ body.locked{overflow:hidden}
 /* process timeline */
 .tl{position:relative;list-style:none;margin:0;padding:0 0 0 52px;max-width:760px;display:grid;gap:34px}
 .tl::before,.tl-fill{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:var(--rule)}
-.tl-fill{background:var(--brand);transform-origin:top}
+.tl-fill{background:var(--warm);transform-origin:top}
 .tl-item{position:relative}
-.tl-node{position:absolute;left:-44px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 6px var(--paper)}
-.tl-item small{display:block;font-size:13px;font-weight:600;color:var(--warm);margin-bottom:4px}
+.tl-node{position:absolute;left:-44px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 6px var(--paper)}
+.tl-item small{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a2e27;background:#a5bcd6;padding:3px 9px;border-radius:99px;margin-bottom:8px}
 .tl-item h3{font:600 22px/1.2 var(--sans);letter-spacing:-.01em;margin-bottom:6px}
 .tl-item p{color:var(--mute);max-width:54ch;font-size:16px}
 .process{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
 .process .intro-col{position:sticky;top:100px}
 .process .intro-col p{color:var(--mute);margin-top:14px;max-width:38ch}
 @keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes node{from{background:var(--paper);transform:scale(.6);box-shadow:0 0 0 2px var(--rule)}to{background:var(--brand);transform:scale(1);box-shadow:0 0 0 6px var(--paper)}}
+@keyframes node{from{background:var(--paper);transform:scale(.6);box-shadow:0 0 0 2px var(--rule)}to{background:var(--warm);transform:scale(1);box-shadow:0 0 0 6px var(--paper)}}
 @keyframes stepIn{from{opacity:.25;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
   .tl-fill{animation:fill linear both;animation-timeline:view(block 55% 40%)}
@@ -156,38 +193,88 @@ body.locked{overflow:hidden}
   .tl-item>div{animation:stepIn linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
 }}
 
+/* WHAT: brown grid background behind the pricing section, with the plans sitting on a big rounded yellow card in the middle
+   WHY: makes pricing feel like a featured board pinned to the page, so it stands out as the key decision point */
+#pricing{border-top:0;background-color:#4a2e27;
+  background-image:linear-gradient(#a5bcd666 1.5px,transparent 1.5px),linear-gradient(90deg,#a5bcd666 1.5px,transparent 1.5px);
+  background-size:64px 64px;background-position:center top}
+.price-board{background:var(--paper);border-radius:28px;padding:clamp(32px,5vw,40px) clamp(20px,4vw,36px);box-shadow:0 30px 60px -30px #00000080}
+
+/* WHAT: pins the pricing section in place while every section after it (availability, fit, questions, stripes and contact) scrolls up over it
+   WHY: creates a layered "cards sliding over a board" effect, so pricing stays in view as the backdrop while visitors read the rest */
+#pricing{position:sticky;z-index:0}
+#pricing ~ section,#pricing ~ div{position:relative;z-index:1}
+#fit,#faq{background:var(--paper)}
+
+/* WHAT: fades and gently shrinks the pricing board only while the availability section slides up over it, and reverses when scrolling back up
+   WHY: keeps pricing fully solid while visitors are reading it, then makes it look like it's sinking behind the next section */
+@keyframes boardOut{to{opacity:.3;transform:scale(.95)}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()) and (timeline-scope:--a){
+  main{timeline-scope:--avail}
+  .avail{view-timeline-name:--avail}
+  .price-board{animation:boardOut linear both;animation-timeline:--avail;animation-range:entry 0% entry 100%}
+}}
+
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .plan{border:1px solid var(--rule);border-radius:14px;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:16px;background:var(--paper);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
-.plan:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18px 40px -24px #0f6b4f55}
+.plan:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18px 40px -24px #00000033}
 .plan .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .plan h3{font:600 21px/1 var(--sans);letter-spacing:-.01em}
-.plan .tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--warm);color:#fff;white-space:nowrap}
+.plan .tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--warm);color:#4a2e27;white-space:nowrap}
+.plan.pop .tag{background:#4a2e27;color:#f5efc6}
 .plan .amt{font:700 clamp(34px,3.2vw,42px)/1 var(--sans);letter-spacing:-.03em}
-.plan .amt small{font:500 14px var(--sans);color:var(--mute);margin-right:6px;letter-spacing:0}
+.plan .split{font-size:14px;color:var(--mute);margin-top:-8px}
 .plan .desc{color:var(--mute);font-size:15.5px;min-height:3.2em}
 .plan ul{margin:0;padding:16px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:9px;font-size:15px}
 .plan li{padding-left:24px;position:relative}
 .plan li::before{content:"";position:absolute;left:2px;top:6px;width:9px;height:5px;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
 .plan .time{font-size:14px;color:var(--mute)}
 .plan .btn{margin-top:auto;justify-content:center}
-.plan.pop{background:#121715;color:#fff;border-color:light-dark(#121715,#4cc79a)}
-.plan.pop .desc,.plan.pop .time,.plan.pop .amt small{color:#ffffffb3}
-.plan.pop ul{border-color:#ffffff33}
-.plan.pop li::before{border-color:#4cc79a}
-.plan.pop .btn{background:#0f6b4f;color:#fff;border-color:#0f6b4f}
-.plan.pop .btn:hover{background:#0b5540;border-color:#0b5540;color:#fff}
+.plan.pop{background:#a5bcd6;color:#4a2e27;border-color:#a5bcd6}
+.plan.pop .desc,.plan.pop .time,.plan.pop .split{color:#4a2e27e0}
+.plan.pop ul{border-color:#4a2e2740}
+.plan.pop li::before{border-color:#4a2e27}
+.plan.pop .btn{background:#4a2e27;color:#f5efc6;border-color:#4a2e27}
+.plan.pop .btn:hover{background:#f5efc6;border-color:#f5efc6;color:#4a2e27}
 .plan:not(.pop) .btn{background:transparent;color:var(--brand);border-color:var(--brand)}
-.plan:not(.pop) .btn:hover{background:var(--brand);color:light-dark(#fff,#0e1210)}
-.ent{margin-top:16px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);padding:clamp(22px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) auto;gap:clamp(20px,3vw,44px);align-items:center}
-.ent h3{font:600 21px/1 var(--sans);margin-bottom:10px}
-.ent .amt{font:700 clamp(30px,2.8vw,38px)/1 var(--sans);letter-spacing:-.03em}
-.ent .amt small{font:500 14px var(--sans);color:var(--mute);margin-right:6px;letter-spacing:0}
-.ent ul{margin:0;padding:0;list-style:none;columns:2;column-gap:28px;font-size:15px}
-.ent li{padding:4px 0 4px 24px;position:relative;break-inside:avoid}
-.ent li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:5px;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
+.plan:not(.pop) .btn:hover{background:var(--brand);color:var(--on-brand)}
 .care{margin-top:20px;font-size:15.5px;color:var(--mute)}
 .care b{color:var(--ink);font-weight:600}
+
+/* WHAT: blue availability section with a centred heading and a rounded yellow tracker bar listing spots left per month
+   WHY: gives availability its own standout moment, so visitors with a deadline see straight away when you can start */
+.avail{background:#a5bcd6;color:#4a2e27;border-top:0;position:relative;z-index:1;text-align:center}
+.avail h2{max-width:none;margin:0 auto;font-size:clamp(32px,4.4vw,56px);line-height:1.08;letter-spacing:-.03em}
+.avail .sub{margin:18px auto 0;max-width:60ch;color:#4a2e27e0;font-size:clamp(17px,1.4vw,19px)}
+.tracker{margin-top:clamp(32px,4vw,52px);background:var(--paper);border-radius:999px;padding:22px clamp(24px,4vw,56px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 32px;text-align:left}
+.tracker h3{font:600 clamp(20px,2.2vw,28px)/1.2 var(--sans);letter-spacing:-.02em}
+.tracker ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.tracker li.lead-in{color:var(--mute);margin-right:8px}
+.tracker li.full{opacity:.5;text-decoration:line-through}
+
+/* WHAT: a row of blue arches across the top of the availability section that rises up over the pricing section as you scroll
+   WHY: gives the section a soft, playful edge, like a curtain coming up, instead of a straight hard line */
+.scallops{--s:60px;position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--s);pointer-events:none;
+  background:radial-gradient(circle calc(var(--s) * 1.04) at 50% 100%,#a5bcd6 99%,transparent 100%) center bottom/calc(var(--s) * 2) var(--s) repeat-x}
+@keyframes scallopUp{from{transform:translateY(100%)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .scallops{animation:scallopUp linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}}
+
+/* WHAT: two cards saying who this is and isn't for
+   WHY: helps the right clients say yes faster and saves you calls with people who aren't a fit */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.fit-card{border-radius:14px;padding:clamp(24px,3vw,36px)}
+.fit-card.yes{background:#a5bcd6}
+.fit-card.no{border:1.5px solid var(--ink)}
+.fit-card h3{font:600 22px/1.2 var(--sans);letter-spacing:-.01em;margin-bottom:18px}
+.fit-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fit-card li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;font-size:16px}
+.fit-card li::before{font-weight:700}
+.fit-card.yes li::before{content:"✓"}
+.fit-card.no li::before{content:"✕"}
+.fit-card.no li{color:var(--mute)}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,5vw,64px)}
@@ -199,19 +286,20 @@ body.locked{overflow:hidden}
 .faq details p{padding:0 0 20px;color:var(--mute);font-size:15.5px}
 
 /* contact */
-.contact{background:#121715;color:#fff;border-top:0}
-.contact .label>span:first-child{color:#4cc79a}
-.contact .label{color:#ffffffb3}
+.contact{background:#a5bcd6;color:#4a2e27;border-top:0}
+.contact .label>span:first-child{color:#4a2e27}
+.contact .label>span:first-child::before{background:#4a2e27}
+.contact .label{color:#4a2e27e0}
 .contact h2{font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-.03em;max-width:18ch}
 .reach{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:28px;align-items:end}
-.reach p{font-size:clamp(17px,1.4vw,19px);max-width:44ch;color:#ffffffcc}
-.contact .btn.solid{background:#0f6b4f;color:#fff;border-color:#0f6b4f}
-.contact .btn.solid:hover{background:#0b5540;border-color:#0b5540;color:#fff}
-.links{display:grid;border-top:1px solid #ffffff4d}
-.links a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #ffffff2e;text-decoration:none;font-size:17px;font-weight:500}
-.links a span{color:#ffffffb3;overflow-wrap:anywhere;text-align:right;font-weight:400}
-.links a:hover span{color:#fff}
-footer{background:#0b0e0d;color:#ffffffa6;font-size:14px;padding:22px 0 30px}
+.reach p{font-size:clamp(17px,1.4vw,19px);max-width:44ch;color:#4a2e27}
+.contact .btn.solid{background:#4a2e27;color:#f5efc6;border-color:#4a2e27}
+.contact .btn.solid:hover{background:#f5efc6;border-color:#f5efc6;color:#4a2e27}
+.links{display:grid;border-top:1px solid #4a2e2766}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #4a2e2740;text-decoration:none;font-size:17px;font-weight:500}
+.links a span{color:#4a2e27e0;overflow-wrap:anywhere;text-align:right;font-weight:400}
+.links a:hover span{color:#4a2e27;text-decoration:underline}
+footer{background:#4a2e27;color:#f5efc6cc;font-size:14px;padding:22px 0 30px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 /* motion */
@@ -219,12 +307,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .hero .txt>*,.photo-wrap{animation:fade .9s cubic-bezier(.2,.7,.2,1) both}
   .hero .txt>:nth-child(2){animation-delay:.08s}.hero .txt>:nth-child(3){animation-delay:.16s}.hero .txt>:nth-child(4){animation-delay:.24s}.hero .txt>:nth-child(5){animation-delay:.32s}
   .photo-wrap{animation-delay:.2s}
+  .sticker{animation:stickerIn .7s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+  .note-card{animation:noteIn .8s 1.4s cubic-bezier(.3,1.4,.5,1) both}
   @supports(animation-timeline:view()){
     .up{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
   }
 }
 @keyframes fade{from{opacity:0;transform:translateY(16px)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(32px)}}
+@keyframes stickerIn{from{opacity:0;transform:rotate(-50deg) scale(.5)}to{opacity:1;transform:rotate(-10deg) scale(1)}}
+@keyframes noteIn{from{opacity:0;transform:rotate(-8deg) translateY(30px)}to{opacity:1;transform:rotate(3deg)}}
 
 /* extra motion */
 .w{display:inline-block}
@@ -234,7 +326,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @keyframes rowIn{from{opacity:0;transform:translateX(-40px)}}
 @keyframes lineDraw{from{transform:scaleX(0)}}
 @keyframes inkWord{from{color:var(--rule)}}
-@keyframes riseIn{from{opacity:0;transform:translateY(60px) scale(.96)}}
 @keyframes popIn{from{opacity:0;transform:translateY(28px)}}
 @keyframes dash{from{width:0}}
 @keyframes wordUp{from{opacity:0;transform:translateY(.6em)}}
@@ -245,58 +336,65 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .hero h1 .w{animation:wordUp .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + .1s)}
   @supports(animation-timeline:view()){
     .label>span:first-child::before{animation:dash linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    .tab{animation:popIn linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
     .row{animation:rowIn linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
     .rows{transform-origin:left;animation:lineDraw linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
     .story p.big .w{animation:inkWord linear both;animation-timeline:view();animation-range:cover 15% cover 45%}
     .facts div{animation:popIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-    .plan{animation:riseIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-    .plan:nth-child(2){animation-range:entry 10% cover 36%}
-    .plan:nth-child(3){animation-range:entry 20% cover 42%}
-    .ent,.care{animation:popIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .tracker,.fit-card{animation:popIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
     .faq details{animation:popIn linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
-    .contact h2 .w{animation:wordUp linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+    .avail h2 .w,.contact h2 .w{animation:wordUp linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
     .links a{animation:rowIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-    .make{animation:popIn linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
   }
 }
 
+@media(max-width:1000px){.bar{grid-template-columns:1fr auto}.bar .now{display:none}}
 @media(max-width:900px){
   .top{grid-template-columns:minmax(0,1fr) minmax(0,260px)}
-  .about,.reach,.faq{grid-template-columns:minmax(0,1fr)}
+  .about,.reach,.faq,.fit{grid-template-columns:minmax(0,1fr)}
   .process{grid-template-columns:minmax(0,1fr)}
   .process .intro-col{position:static}
   .plans{grid-template-columns:minmax(0,1fr)}
-  .ent{grid-template-columns:minmax(0,1fr)}
-  .ent ul{columns:1}
+  .tracker{border-radius:24px;flex-direction:column;align-items:flex-start}
+  .note-card{left:-20px;font-size:12.5px;padding:14px 16px}
 }
 @media(max-width:700px){
   body{font-size:16px}
   section{padding:56px 0}
+  .announce{font-size:13px}
   .bar{grid-template-columns:1fr auto;padding-top:env(safe-area-inset-top)}
   .bar .now{display:none}
   .bar nav a:not(.talk){display:none}
   .menu-btn{display:block}
-  .hero{padding-top:32px}
-  .top{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero{padding-top:40px;padding-bottom:0;background-size:40px 40px}
+  .top{grid-template-columns:minmax(0,1fr);gap:48px}
   .hero h1{font-size:clamp(32px,9vw,42px)}
-  .photo-wrap{max-width:300px;margin-right:18px}
+  .photo-wrap{max-width:300px;margin:0 18px 0 22px}
+  .sticker{width:96px;height:96px;font-size:12px;left:-18px;top:-20px}
+  .sticker b{font-size:18px}
+  .note-card{left:-14px;bottom:-34px;width:84%}
+  .tab-wrap{margin-top:80px}
   .cta{flex-direction:column}
-  .cta .btn,.ent .btn{width:100%;justify-content:center}
+  .cta .btn{width:100%;justify-content:center}
   .label span:last-child:not(:first-child){display:none}
   .row{grid-template-columns:12px minmax(0,1fr) 24px;gap:14px;padding:18px 0}
   .row .sw{display:block;align-self:start;margin-top:8px}
   .row h3{font-size:20px}
   .row .what{grid-column:2;grid-row:2;font-size:15px}
   .row .st{display:none}
-  .make-track span{font-size:22px}
-  .make-track span::after{margin:0 18px}
-  .make-track{animation-duration:30s}
+  .mtrack{animation-duration:32s}
   .facts div{grid-template-columns:96px minmax(0,1fr)}
   .tl{padding-left:44px;gap:28px}
   .tl::before,.tl-fill{left:13px}
   .tl-node{left:-40px;width:18px;height:18px}
   .tl-item h3{font-size:20px}
+  #pricing{background-size:40px 40px}
+  .price-board{border-radius:20px;padding:28px 16px}
   .plan .desc{min-height:0}
+  .scallops{--s:34px}
+  .checks{--c:16px}
+  .tracker{padding:20px 22px}
+  .tracker ul{font-size:14px;gap:6px 18px}
   .faq summary{font-size:16px}
   .links a{font-size:16px}
   footer .wrap{flex-direction:column;gap:6px}
@@ -306,25 +404,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </head>
 <body>
 
-<header>
+<a class="announce" href="#availability">✦ Now booking projects for early 2027 · <span id="spotsLeft">spots open</span> →</a>
+
+<header id="siteHeader">
   <div class="wrap bar">
     <a class="me-name" href="#top">Sidra Mowlana</a>
     <span class="now">Web &amp; app developer, Colombo</span>
     <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#pricing">Pricing</a>
-      <a class="talk" href="#contact">Let's talk</a>
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="#pricing">pricing</a>
+      <a class="talk" href="#contact">let's talk ✦</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
     </nav>
   </div>
 </header>
 <div class="menu" id="menu" hidden>
-  <a href="#work">Work</a>
-  <a href="#about">About</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#faq">Questions</a>
-  <a href="#contact">Contact</a>
+  <a href="#work">work</a>
+  <a href="#about">about</a>
+  <a href="#pricing">pricing</a>
+  <a href="#availability">availability</a>
+  <a href="#faq">questions</a>
+  <a href="#contact">contact</a>
   <p class="menu-now">sidra.sm18@gmail.com</p>
 </div>
 
@@ -335,22 +436,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="txt">
         <span class="kicker">Hi, I'm Sidra 👋</span>
         <h1>I build websites and apps for <s class="strike">small</s> businesses.</h1>
-        <p class="lead">By day I'm a software engineer, and I've been writing code for over five years. In the evenings and on weekends I take on a few freelance projects: sites for cafés, shops and clinics, and apps for people with an idea they want to get off the ground.</p>
+        <p class="lead">You get a site designed around your business, and you see it before I build anything. You'll know the price up front, you'll talk to me directly the whole way, and once it's live you'll own it and be able to update it yourself. If you need help later, I'm still here.</p>
         <div class="cta">
-          <a class="btn solid" href="#contact">Tell me about your project</a>
-          <a class="btn" href="#work">See my work</a>
+          <a class="btn solid" href="#contact">Tell me about your project →</a>
+          <a class="btn" href="#work">See my work ↓</a>
         </div>
       </div>
       <div class="photo-wrap">
+        <span class="sticker" aria-hidden="true"><span>Starter sites live in<b>3–4 wks</b></span></span>
         <figure class="photo">
           <img src="sidra.jpg" alt="Sidra Mowlana sitting at a café table in Colombo" onerror="this.remove()">
           <span aria-hidden="true">SM</span>
-          <figcaption><span>Me, in Colombo</span></figcaption>
         </figure>
+        <ul class="note-card" aria-label="A few things about me">
+          <li>☕ Software engineer by day</li>
+          <li>✈️ Always planning the next trip</li>
+          <li>💻 (Oh, and I write every line myself)</li>
+        </ul>
       </div>
     </div>
   </div>
+  <div class="tab-wrap"><p class="tab">Made for businesses like yours 👀</p></div>
 </section>
+
+<div class="marquee" aria-label="Businesses I build for">
+  <div class="mrow"><div class="mtrack">
+<span class="lead-in">I build websites for</span><span class="f2">cafés</span><span class="f1">Restaurants</span><span class="f4">Clinics</span><span class="f3">salons</span><span class="f1">Boutiques</span><span class="f2">bakeries</span><span class="f4">Studios</span><span class="f3">tutors</span><span class="f1">Startups</span>
+<span class="lead-in" aria-hidden="true">I build websites for</span><span class="f2" aria-hidden="true">cafés</span><span class="f1" aria-hidden="true">Restaurants</span><span class="f4" aria-hidden="true">Clinics</span><span class="f3" aria-hidden="true">salons</span><span class="f1" aria-hidden="true">Boutiques</span><span class="f2" aria-hidden="true">bakeries</span><span class="f4" aria-hidden="true">Studios</span><span class="f3" aria-hidden="true">tutors</span><span class="f1" aria-hidden="true">Startups</span>
+  </div></div>
+</div>
 
 <section id="work">
   <div class="wrap">
@@ -362,15 +476,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div>
     <p class="note">Client names are kept private. Ask me and I'll walk you through examples on a call.</p>
   </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="label"><span>Things I make</span></div>
-  </div>
-  <div class="make" aria-label="Things I make"><div class="make-track" id="make">
-<span>Restaurant &amp; café sites</span><span class="it">Booking websites</span><span>Online stores</span><span class="it">Company websites</span><span>Landing pages</span><span class="it">Personal brand sites</span><span>Dashboards</span><span class="it">Web apps</span><span>Mobile apps</span><span aria-hidden="true">Restaurant &amp; café sites</span><span class="it" aria-hidden="true">Booking websites</span><span aria-hidden="true">Online stores</span><span class="it" aria-hidden="true">Company websites</span><span aria-hidden="true">Landing pages</span><span class="it" aria-hidden="true">Personal brand sites</span><span aria-hidden="true">Dashboards</span><span class="it" aria-hidden="true">Web apps</span><span aria-hidden="true">Mobile apps</span>
-</div></div>
 </section>
 
 <section id="about">
@@ -390,46 +495,93 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="process">
   <div class="wrap process">
     <div class="intro-col">
-      <div class="label"><span>Working together</span></div>
-      <h2>Here's roughly how it goes.</h2>
-      <p>Every project is a bit different, but this is what usually happens.</p>
+      <div class="label"><span>How it works</span></div>
+      <h2>Here's how your project comes to life.</h2>
+      <p>Every project follows the same five stages, whether it's a five-page site or a full app. Only the timeline changes with the size of the build.</p>
     </div>
     <ol class="tl" id="steps">
-<span class="tl-fill" aria-hidden="true"></span><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>01</small><h3>We have a chat</h3><p>You fill in the form or we jump on a call. I'll ask about your business, who your customers are and what you want to spend.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>02</small><h3>I show you a design</h3><p>You'll see what the site will look like before I write any code. Change whatever you don't like.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>03</small><h3>I build it</h3><p>I'll send you a link every so often so you can click around and see how it's going.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>04</small><h3>It goes live</h3><p>I put it on your domain and show you how to change text and photos yourself.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>05</small><h3>I stick around</h3><p>If something breaks or you want to add something later, just message me.</p></div></li>
+<span class="tl-fill" aria-hidden="true"></span><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 01 · Discovery</small><h3>We start with a conversation ☕</h3><p>We talk about your business, your customers and what success looks like for you. I'll also ask about your budget and timeline, so the plan fits both from day one.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 02 · Vision &amp; design</small><h3>We shape your vision together</h3><p>We map out the pages, the features and the results you want the site to bring, like more bookings, enquiries or sales. I then turn that into a visual design you can review and refine before any code is written.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 03 · Development</small><h3>I build it, with you in the loop</h3><p>I build your site or app from the approved design and share progress links along the way, so you can click through and give feedback as it takes shape.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 04 · Launch</small><h3>We go live 🎉</h3><p>Once you're happy, I test everything across devices, connect your domain and launch. You'll also get a walkthrough on updating your own text, photos and prices.</p></div></li><li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div><small>Step 05 · Support</small><h3>Ongoing support as you grow</h3><p>Every project includes a support period after launch. After that, a monthly care plan keeps your site secure, backed up and up to date as your business grows.</p></div></li>
 </ol>
   </div>
 </section>
 
 <section id="pricing">
   <div class="wrap">
-    <div class="label"><span>Pricing</span></div>
-    <p class="price-intro">These are starting prices. Once I know what you need, I'll send you an exact quote, and that's what you pay.</p>
-    <div class="plans" id="plans">
-<div class="plan"><div class="top-row"><h3>Starter</h3></div><div class="amt"><small>from</small>$575</div><p class="desc">A simple site so people can find you, see what you do and get in touch.</p><ul><li>Up to 5 pages</li><li>Mobile-friendly custom design</li><li>Contact form, WhatsApp &amp; Google Maps</li><li>Basic SEO setup</li><li>Domain &amp; hosting setup</li><li>2 revision rounds</li><li>14 days of support</li></ul><span class="time">Ready in 1–2 weeks</span><a class="btn" href="#contact">Ask about this</a></div><div class="plan pop"><div class="top-row"><h3>Business</h3></div><div class="amt"><small>from</small>$1,500</div><p class="desc">For when you want people to book, order or buy on the site, and update it yourself.</p><ul><li>Everything in Starter</li><li>Up to 10 pages</li><li>Online booking, a store (up to 30 products) or a blog</li><li>Admin panel to edit content &amp; prices</li><li>Payment integration if needed</li><li>Full SEO, speed &amp; analytics</li><li>3 revision rounds</li><li>30 days of support + training video</li></ul><span class="time">Ready in 3–4 weeks</span><a class="btn" href="#contact">Ask about this</a></div><div class="plan"><div class="top-row"><h3>Premium</h3></div><div class="amt"><small>from</small>$5,000</div><p class="desc">A web app, a mobile app or a proper online store, built from scratch.</p><ul><li>Planning session &amp; feature roadmap</li><li>Custom design, approved before build</li><li>Web app, iOS &amp; Android app or full store</li><li>User accounts, logins &amp; dashboards</li><li>Payment &amp; third-party integrations</li><li>Secure database &amp; cloud hosting</li><li>Full testing before launch</li><li>60 days of support</li></ul><span class="time">6–12 weeks, in milestones</span><a class="btn" href="#contact">Ask about this</a></div>
-</div>
-    <p class="care">Bigger than this, like several apps and a staff dashboard? <a href="#contact">Get in touch</a> and we'll work it out. After launch I can look after the site for $75 a month. I usually ask for half up front and half when it goes live.</p>
+    <div class="price-board">
+      <div class="label"><span>Pricing</span></div>
+      <p class="price-intro">These are starting prices. Once I know what you need, I'll send you an exact quote, and that's what you pay.</p>
+      <div class="plans" id="plans">
+<div class="plan"><div class="top-row"><h3>Starter</h3><span class="tag">Quickest</span></div><div class="amt">$2,794</div><p class="desc">A simple site so people can find you, see what you do and get in touch.</p><ul><li>Up to 5 pages</li><li>Mobile-friendly custom design</li><li>Contact form, WhatsApp &amp; Google Maps</li><li>Basic SEO setup</li><li>Domain &amp; hosting setup</li><li>3 revision rounds</li><li>30 days of support</li></ul><span class="time">Ready in 3–4 weeks</span><a class="btn" href="#contact">Start with Starter →</a></div><div class="plan pop"><div class="top-row"><h3>Business</h3><span class="tag">Most popular</span></div><div class="amt">$5,199</div><p class="desc">For when you want people to book, order or buy on the site, and update it yourself.</p><ul><li>Everything in Starter</li><li>Up to 10 pages</li><li>Online booking, a store (up to 30 products) or a blog</li><li>Admin panel to edit content &amp; prices</li><li>Payment integration if needed</li><li>Full SEO, speed &amp; analytics</li><li>4 revision rounds</li><li>60 days of support + training video</li></ul><span class="time">Ready in 6–8 weeks</span><a class="btn" href="#contact">Book Business →</a></div><div class="plan"><div class="top-row"><h3>Premium</h3></div><div class="amt">$11,372</div><p class="desc">A web app, a mobile app or a proper online store, built from scratch.</p><ul><li>Planning session &amp; feature roadmap</li><li>Custom design, approved before build</li><li>Web app, iOS &amp; Android app or full store</li><li>User accounts, logins &amp; dashboards</li><li>Payment &amp; third-party integrations</li><li>Secure database &amp; cloud hosting</li><li>Full testing before launch</li><li>90 days of support</li></ul><span class="time">12–20 weeks, in milestones</span><a class="btn" href="#contact">Plan a Premium build →</a></div>
+      </div>
+      <p class="care">Bigger than this, like several apps and a staff dashboard? <a href="#contact">Get in touch</a> and we'll work it out. After launch I can look after the site for $397 a month.</p>
+    </div>
   </div>
 </section>
+
+<section class="avail" id="availability">
+  <div class="scallops" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Planning a launch date? 🗓️</h2>
+    <p class="sub">Here's how many projects I can still take on over the next few months. I take projects in the order people book, so if you have a date in mind, it's worth getting in touch early.</p>
+    <div class="tracker">
+      <h3>Availability tracker 🗓️</h3>
+      <ul id="spots" aria-label="Spots left each month"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="checks" aria-hidden="true"></div>
+
+<section id="fit">
+  <div class="wrap">
+    <div class="label"><span>Is this you?</span></div>
+    <h2>Let's make sure we're a good match.</h2>
+    <div class="fit">
+      <div class="fit-card yes">
+        <h3>This is for you if…</h3>
+        <ul>
+          <li>You run a business people love, but they struggle to find you online</li>
+          <li>You want to take bookings, orders or payments without the back-and-forth</li>
+          <li>You'd rather talk to the person actually building your site</li>
+          <li>You want to update your own text and photos after launch</li>
+        </ul>
+      </div>
+      <div class="fit-card no">
+        <h3>Probably not a fit if…</h3>
+        <ul>
+          <li>You need the site live in a few days</li>
+          <li>You're looking for the cheapest template going</li>
+          <li>You can't give feedback on the design within a week or so</li>
+          <li>You need a big agency team on call around the clock</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="checks" aria-hidden="true"></div>
 
 <section id="faq">
   <div class="wrap">
     <div class="label"><span>Questions</span></div>
     <div class="faq" id="faqs">
-<details><summary>How long does a project take?</summary><p>A Starter site takes 1–2 weeks. Bigger sites and apps take 3–12 weeks depending on features. You'll get a clear timeline before we start.</p></details><details><summary>Do you work with clients outside Sri Lanka?</summary><p>Yes. I work remotely with clients anywhere and keep you updated over email, WhatsApp or video calls in your time zone.</p></details><details><summary>How does payment work?</summary><p>50% to start and 50% at launch. Larger projects are paid in milestones as each stage is delivered.</p></details><details><summary>I don't have a design or logo yet.</summary><p>That's fine. I'll design the look and flow with you before building, and can suggest colours and fonts that suit your business.</p></details><details><summary>Will I own my website?</summary><p>Yes. Once it's paid in full, the code, design and accounts are yours.</p></details><details><summary>What happens after launch?</summary><p>Every project includes a support period. After that, care plans cover updates, backups, fixes and small changes.</p></details>
+<details><summary>How long does a project take?</summary><p>A Starter site takes 3–4 weeks. Business sites take 6–8 weeks, and web or mobile apps take 12–20 weeks depending on features. You'll get a clear timeline before we start.</p></details><details><summary>Do you work with clients outside Sri Lanka?</summary><p>Yes. I work remotely with clients anywhere and keep you updated over email, WhatsApp or video calls in your time zone.</p></details><details><summary>How does payment work?</summary><p>50% to start and 50% at launch. Premium projects are paid in four milestones as each stage is delivered.</p></details><details><summary>I don't have a design or logo yet.</summary><p>That's fine. I'll design the look and flow with you before building, and can suggest colours and fonts that suit your business.</p></details><details><summary>Will I own my website?</summary><p>Yes. Once it's paid in full, the code, design and accounts are yours.</p></details><details><summary>What happens after launch?</summary><p>Every project includes a support period. After that, care plans cover updates, backups, fixes and small changes.</p></details>
 </div>
   </div>
 </section>
 
+<div class="stripes" aria-hidden="true"></div>
+
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="label"><span>Contact</span></div>
-    <h2>Got something in mind?</h2>
+    <h2>Your customers are already looking for you.</h2>
     <div class="reach">
       <div>
-        <p>Fill in the form and tell me a bit about it. It doesn't have to be fully figured out. I read every one myself and usually reply within a day or two.</p>
+        <p>Let's make sure they find you. Fill in the form and tell me a bit about your project. It doesn't have to be fully figured out. I read every one myself and usually reply within a day or two.</p>
         <p class="sign">Sidra</p>
         <div class="cta">
-          <a class="btn solid" id="formLink" href="https://tally.so/r/J1zMJ4" target="_blank" rel="noopener">Open the project form ↗</a>
+          <a class="btn solid" id="formLink" href="https://tally.so/r/J1zMJ4" target="_blank" rel="noopener">Start your project ↗</a>
         </div>
       </div>
       <div class="links">
@@ -454,12 +606,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script>
 {
-  /* EDIT THESE: your contact details */
+  /* EDIT THESE: your contact details and open project spots */
   const CONFIG = {
     email: "sidra.sm18@gmail.com",
     linkedin: "https://www.linkedin.com/in/sidra-mowlana-40b90a180",
     github: "https://github.com/sidramowlana",
-    googleForm: "https://tally.so/r/J1zMJ4"
+    googleForm: "https://tally.so/r/J1zMJ4",
+    /* open = spots still free that month. Update these each month. */
+    spots: [
+      {month: "January", open: 1},
+      {month: "February", open: 2},
+      {month: "March", open: 3}
+    ]
   };
 
   /* Project colours for the hover preview (the project text itself is in the HTML above) */
@@ -484,7 +642,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     r.addEventListener("mousemove", e => { peek.style.left = (e.clientX + 200) + "px"; peek.style.top = e.clientY + "px"; });
   });
 
-  // WHAT: wraps each word of the hero headline, the About quote and the contact heading in its own span
+  // WHAT: wraps each word of the hero headline, the About quote and the availability and contact headings in its own span
   // WHY: lets the words rise in one after another, or darken word by word as you scroll, for a hand-crafted feel
   const splitWords = el => {
     let i = 0;
@@ -503,10 +661,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     });
     walk(el);
   };
-  document.querySelectorAll(".hero h1, .story p.big, .contact h2").forEach(splitWords);
-
-  // WHAT: shows the live Colombo time in the top bar
-  // WHY: tells overseas clients when you're awake and likely to reply
+  document.querySelectorAll(".hero h1, .story p.big, .avail h2, .contact h2").forEach(splitWords);
 
   // WHAT: fills in your email, links, form and the year from CONFIG
   // WHY: change your details once at the top and they update everywhere
@@ -517,10 +672,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   $("formLink").href = CONFIG.googleForm;
   $("year").textContent = new Date().getFullYear();
 
-  // WHAT: opens and closes the full-screen menu on phones, and closes it when a link is tapped or Escape is pressed
+  // WHAT: builds the "Spots left: (1) January (2) February..." list in the tracker bar from CONFIG.spots, and updates the "spots left" count in the top banner
+  // WHY: you only edit one small list each month and both the tracker and the banner stay correct
+  const renderSpots = () => {
+    $("spots").innerHTML = `<li class="lead-in">Spots left:</li>` + CONFIG.spots.map(s =>
+      `<li class="${s.open ? "" : "full"}">(${s.open}) ${s.month}</li>`
+    ).join("");
+    const left = CONFIG.spots.reduce((sum, s) => sum + s.open, 0);
+    $("spotsLeft").textContent = left ? `${left} ${left === 1 ? "spot" : "spots"} left` : "join the waitlist";
+  };
+  renderSpots();
+
+  // WHAT: opens and closes the full-screen menu on phones, placing it just under the header, and closes it when a link is tapped or Escape is pressed
   // WHY: on small screens the top links are hidden, so this gives visitors an easy way to jump to any section
-  const menu = $("menu"), menuBtn = $("menuBtn");
+  const menu = $("menu"), menuBtn = $("menuBtn"), header = $("siteHeader");
   const setMenu = open => {
+    if (open) menu.style.top = header.getBoundingClientRect().bottom + "px";
     menu.hidden = !open;
     menuBtn.setAttribute("aria-expanded", open);
     document.body.classList.toggle("locked", open);
@@ -530,12 +697,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
   addEventListener("resize", () => { if (innerWidth > 700) setMenu(false); });
 
-  // WHAT: lets visitors tap the ticker to pause or restart it on touch screens
+  // WHAT: lets visitors tap the scroller to pause or restart it on touch screens
   // WHY: phones have no hover, so tapping does the same job as hovering on a computer
-  const ticker = document.querySelector(".make-track");
-  document.querySelector(".make").addEventListener("click", () => {
-    ticker.style.animationPlayState = ticker.style.animationPlayState === "paused" ? "running" : "paused";
+  document.querySelectorAll(".mrow").forEach(row => {
+    const track = row.querySelector(".mtrack");
+    row.addEventListener("click", () => {
+      track.style.animationPlayState = track.style.animationPlayState === "paused" ? "running" : "paused";
+    });
   });
+
+  // WHAT: works out where the pricing section should pin, so it only sticks once its bottom edge reaches the bottom of the screen, and re-checks whenever its size changes
+  // WHY: pricing is taller than most screens, so pinning it at the top would hide the bottom of the cards. This lets visitors see all of it before the next sections slide over
+  const pricing = $("pricing");
+  const setStick = () => { pricing.style.top = Math.min(0, innerHeight - pricing.offsetHeight) + "px"; };
+  setStick();
+  addEventListener("resize", setStick);
+  new ResizeObserver(setStick).observe(pricing);
 }
 </script>
 </body>
